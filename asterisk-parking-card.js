@@ -92,7 +92,9 @@
       const s = String(value ?? "").trim().toLowerCase();
       if (["waiting", "call waiting", "occupied", "in use", "parked"].includes(s)) return "occupied";
       if (["free", "available", "idle"].includes(s)) return "free";
-      if (["unknown", "unavailable", "none", ""].includes(s)) return "unknown";
+      // Treat unreported/empty slot states as free so the card does not
+      // display a DATA UNKNOWN warning for slots with no parked call.
+      if (["unknown", "unavailable", "none", ""].includes(s)) return "free";
       return "unknown";
     }
 
